@@ -1,20 +1,20 @@
 # Current Workbench Release
 
-The main workbench retains sixteen saved executions: nine primary inputs,
-five additional CIB redactions, a visiting-delegation study and a Salvadoran
-bench example. Ten source-only CIB recovery studies are available from the
-Examples panel under CIB / Redaction. Their original inputs, readings,
-rankings, scores and qualifications remain separate from the main saved runs.
+The [home selection](../site/home-curation-v1.js) shows nine primary inputs,
+twelve additional CIB redactions and one visiting-delegation study with no
+known answer. The publication retains 28 records, including four reserve
+cases and two earlier input windows. Home examples were selected after
+seeing results. They are separate from the [source holdout experiment](../experiments/source_holdout/README.md).
 
 Every task uses the same presentation: Input, Facts to look for, Facts to
-evidence, Selected evidence, Saved fills or task findings, and Analyst Summary.
+evidence, Selected evidence, redaction candidates or task findings, and Analyst Summary.
 The selected reading controls all downstream displays. Source cards open the
 retained document with the exact cited text highlighted; CIB also offers the
 paired original PDFs. New summaries are actual source-bound model outputs,
 not replacement candidate evaluations or support certificates.
 
-The ten recovery studies are the positive cases from a fixed thirty-one-case
-development experiment: five whole-answer primary top-five recoveries, or ten
+A separate thirty-one-case CIB development experiment found five
+whole-answer primary top-five recoveries, or ten
 when partial-meaning recoveries are included. Literal matching recovered one.
 These are model-reviewed development outcomes, not held-out benchmark accuracy,
 and not ten independently established factual entailments. The unsuccessful

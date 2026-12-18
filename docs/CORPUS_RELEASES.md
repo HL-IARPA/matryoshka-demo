@@ -28,6 +28,19 @@ The older CIB map remains an archival
 compatibility binding for older saved runs; it is not substituted underneath
 the active examples.
 
+## Search and graph snapshots
+
+The September source-exclusion experiment searched extracted records for
+**2,424** CIA bulletins. The separate graph comparison covers **3,009**
+bulletins. Earlier and later editions have 214,704 and 296,240 semantic
+nodes, and 354,791 and 491,889 explicit semantic links, respectively.
+Navigation and source-page links are not counted. The comparison is not a
+rerun of the September test on a larger corpus.
+
+[Check the graph counts and saved cases](../experiments/source_holdout/README.md)
+using the public comparison export. Counting Iran graph rows and tracing
+original markings additionally requires the research snapshot.
+
 ## Active Source View
 
 The current saved cases admit evidence dated on or before their source date.

@@ -65,6 +65,12 @@ PY
 
 Expected output: `Reconstructible: 2 / 2 requested facts complete`. This checks one replay; the [publication workflow](.github/workflows/pages.yml) validates the release.
 
+## Source holdout experiment
+
+How often could the workbench find an answer in another document? We ran 456 questions twice, first with the original source searchable and then with that document excluded. The automated check passed **432/456** with the source and **53/456** without it. A matching citation could earn a pass even when the prediction was wrong. These searches used extracted records directly, without traversing graph links.
+
+Run `python3 -B experiments/source_holdout/benchmark.py` to recompute the totals from the public data. The [experiment guide](experiments/source_holdout/README.md) explains the scoring rule, how to inspect saved examples, and which research inputs are needed to rescore the 912 searches or run them again.
+
 ## What the results mean
 
 Home cases were chosen after the runs. The fifteen redaction demos are not fifteen recoveries; the separate delegation case has no known answer. Scores rank suggestions, not probabilities. Three studies answer different questions:
