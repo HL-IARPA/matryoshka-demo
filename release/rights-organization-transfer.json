@@ -1,0 +1,21 @@
+{
+  "status": "SCOPED_PASS",
+  "candidate_manifest_sha256": "1ced0f46a27ae15a374089785ef8257932f38e9d13545b181aef99d0369c5423",
+  "changed_public_files": [
+    "site/cib-analyst.html",
+    "site/corpus-home.html",
+    "site/corpus-tour.html",
+    "site/graph-full-v6.html",
+    "site/index.html",
+    "site/publication.json",
+    "site/release-manifest.json",
+    "site/runtime/public-runtime.js",
+    "site/runtime/replay.html",
+    "site/source-inspection.js",
+    "site/swedish-study.html",
+    "site/workbench-study-entry.html",
+    "site/workbench-v6.html"
+  ],
+  "no_additional_corpus_license": true,
+  "scope": "Independent review of the ownership-only change. Existing public graph and PDF files retain their original commit, path and content hashes. No new sources, private records, credentials, model results, access permissions or licensing claims are introduced."
+}

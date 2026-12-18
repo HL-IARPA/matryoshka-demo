@@ -38,7 +38,7 @@ def install(package, api_pack, dataset_commit):
         raise ValueError("A literal immutable Git dataset commit is required")
     dataset = read(package / "datasets/manifest.json")
     for row in dataset["files"]:
-        entries[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + dataset_commit + "/" + row["path"],
+        entries[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + dataset_commit + "/" + row["path"],
             encoding="gzip", sha256=row["sha256decoded"], wire_sha256=row["wire_sha256"], mime="application/json")
     # Keep tiny bootstrap/catalog entry points independently fetchable. A first
     # map visit must not hydrate a large shared dictionary just to read its menu.

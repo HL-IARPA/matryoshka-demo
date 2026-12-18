@@ -39,7 +39,7 @@ def source(tmp_path):
             graph_run_id="old-graph", hierarchy_run_id="old-hierarchy", comparison_asset="old.json",
             search_asset="old-search.json", comparison_sha256=row["sha256decoded"], pdf_available=False,
             asset_base=f"/graph-assets-v4/{corpus}/", study_graph_id="old-study", study_hierarchy_id="old-study-hierarchy"))
-        index[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + "a" * 40 + "/" + row["path"],
+        index[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + "a" * 40 + "/" + row["path"],
             encoding="gzip", wire_sha256=row["wire_sha256"], sha256=row["sha256decoded"], mime="application/json")
     saved = "/api/condition-v6?case_id=case&config=llm_readings"
     index[saved] = packet(site, dict(case_id="case", result="Never rewrite inference"))

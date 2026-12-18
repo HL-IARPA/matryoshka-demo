@@ -1,6 +1,6 @@
 # Matryoshka
 
-[Open the demo](https://matryoshka-demo.midllmat.com/) | [Methods and case guide (PDF)](site/docs/matryoshka-guide.pdf) | [Pages workflow](https://github.com/jimhcyang/matryoshka-demo/actions/workflows/pages.yml)
+[Open the demo](https://matryoshka-demo.midllmat.com/) | [Methods and case guide (PDF)](site/docs/matryoshka-guide.pdf) | [Pages workflow](https://github.com/HL-IARPA/matryoshka-demo/actions/workflows/pages.yml)
 
 Matryoshka lets you follow an assessment back to the historical passage offered in its support. The public demo replays saved investigations of US diplomatic cables from Iran and Vietnam and Central Intelligence Bulletins (CIB). **Mosaic** checks the parts of a claim, **Hypothesis** compares attributed arguments for and against it, and **Redaction** proposes readings of missing text. A plausible reading is not necessarily what was concealed.
 

@@ -197,7 +197,7 @@ export async function cibPDFPair({page:sourcePage,proof:sourceProof={},binding:s
     const virtual=Object.hasOwn(entry,'external_url');
     let assetPath=entry.path;
     if(virtual){
-      const external=typeof entry.external_url==='string'&&/^https:\/\/raw\.githubusercontent\.com\/jimhcyang\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/cib\/source-pdfs\/([a-f0-9]{64})\.pdf$/.exec(entry.external_url);
+      const external=typeof entry.external_url==='string'&&/^https:\/\/raw\.githubusercontent\.com\/(?:HL-IARPA|jimhcyang)\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/cib\/source-pdfs\/([a-f0-9]{64})\.pdf$/.exec(entry.external_url);
       if(!external||external[0]!==entry.external_url||route.pathname.split('/').at(-2)!=='api'||
           Object.hasOwn(entry,'path')||entry.sha256!==external[1]||entry.wire_sha256!==external[1]||
           Object.hasOwn(entry,'corpus')&&entry.corpus!=='cib'||!globalThis.PublicReplay?.verified)

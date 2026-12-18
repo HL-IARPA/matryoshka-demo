@@ -27,7 +27,7 @@ def actual_site():
     publication = json.loads((site / "publication.json").read_bytes())
     dataset = json.loads((PACKAGE / "datasets/manifest.json").read_bytes())
     index = json.loads((site / "data/api-index.json").read_bytes())
-    raw_root = "https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + publication["graph_data_manifest"]["commit"] + "/"
+    raw_root = "https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + publication["graph_data_manifest"]["commit"] + "/"
     allowed = {raw_root + row["path"]:PACKAGE / row["path"] for row in dataset["files"]}
     backend = []
     class Handler(SimpleHTTPRequestHandler):

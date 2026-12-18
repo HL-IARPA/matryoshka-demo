@@ -8,7 +8,12 @@ from urllib.parse import parse_qsl, urlencode, urlsplit
 
 PDF_LIMIT = 32 * 1024**2
 PDF_PATH = re.compile(r'datasets/cib/source-pdfs/([a-f0-9]{64})\.pdf')
-PDF_URL = re.compile(r'https://raw\.githubusercontent\.com/jimhcyang/matryoshka-demo/'
+# Keep archived byte-pinned catalogs readable. New catalogs use the organization.
+REPOSITORY = 'https://github.com/HL-IARPA/matryoshka-demo'
+ARCHIVED_REPOSITORY = 'https://github.com/jimhcyang/matryoshka-demo'
+RAW_PREFIX = 'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/'
+ARCHIVED_PREFIX = 'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/'
+PDF_URL = re.compile(re.escape(RAW_PREFIX) +
                      r'([a-f0-9]{40})/(datasets/cib/source-pdfs/([a-f0-9]{64})\.pdf)')
 
 
@@ -18,6 +23,10 @@ def unique(pairs):
         assert key not in value, 'Duplicate PDF delivery metadata key'
         value[key] = item
     return value
+
+
+def current_location(url):
+    return RAW_PREFIX + url[len(ARCHIVED_PREFIX):] if url.startswith(ARCHIVED_PREFIX) else url
 
 
 def pdf_dataset(key, entry):
@@ -31,7 +40,7 @@ def pdf_dataset(key, entry):
     assert not re.search(r'[\x00-\x1f]', params['doc_id']) and len(params['doc_id']) <= 4096
     assert params['release'] in {'earlier', 'later'}
     assert key == '/api/cib-pdf?' + urlencode(sorted(params.items())), 'Noncanonical PDF route'
-    match = PDF_URL.fullmatch(entry.get('external_url', ''))
+    match = PDF_URL.fullmatch(current_location(entry.get('external_url', '')))
     assert match and 'path' not in entry and entry.get('corpus', 'cib') == 'cib', 'Unapproved external PDF URL'
     assert entry.get('encoding') == 'identity' and entry.get('mime') == 'application/pdf'
     assert entry.get('wire_sha256') == entry.get('sha256') == match[3], 'PDF dual SHA pins differ'
@@ -72,7 +81,7 @@ def bind_local_pdf_catalog(entries, local_pdfs, commit_by_sha256):
             assert digest == row['sha256'] and len(raw) == row['bytes'], 'Source catalog original differs'
             commit = commit_by_sha256[digest]
             assert isinstance(commit, str) and re.fullmatch('[a-f0-9]{40}', commit), 'Immutable PDF commit missing'
-            value = dict(external_url='https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/' + commit
+            value = dict(external_url=RAW_PREFIX + commit
                          + '/datasets/cib/source-pdfs/' + digest + '.pdf',
                          encoding='identity', mime='application/pdf', sha256=digest, wire_sha256=digest)
             pdf_dataset(key, value)
@@ -82,7 +91,7 @@ def bind_local_pdf_catalog(entries, local_pdfs, commit_by_sha256):
                 assert old.get('encoding') == 'identity' and old.get('mime') == mime, 'Existing PDF route changed bytes'
                 if 'external_url' in old:
                     pdf_dataset(key, old)
-                    assert old == value, 'Existing immutable PDF URL changed'
+                    assert dict(old, external_url=current_location(old['external_url'])) == value, 'PDF content pin changed'
             result[key] = value
             routes += 1
             hashes.add(digest)
@@ -101,7 +110,7 @@ def validate_pdf_delivery(site, repository, entries, ref):
     assert hashlib.sha256(raw).hexdigest() == ref.get('sha256'), 'PDF delivery manifest SHA mismatch'
     value = json.loads(raw, object_pairs_hook=unique)
     assert value['version'] == 'same-repository-dataset-delivery/1'
-    assert value['repository'] == 'https://github.com/jimhcyang/matryoshka-demo'
+    assert value['repository'] in (REPOSITORY, ARCHIVED_REPOSITORY)
     files = {r['path']: r for r in value['files']}
     assert len(files) == len(value['files']), 'Duplicate delivery path'
     pdf_entries = {key: entry for key, entry in entries.items()

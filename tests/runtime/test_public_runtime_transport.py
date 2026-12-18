@@ -468,16 +468,17 @@ def test_complete_candidate_dispatch_has_exact_membership_and_values():
 
 
 @pytest.mark.parametrize("kind", ["graph", "pdf", "http-decoded-graph", "non-gzip-graph", "invalid-pdf-mime", "invalid-pdf-header"])
-def test_approved_external_transports_keep_original_checks(page, fixture_site, kind):
+@pytest.mark.parametrize("owner", ["HL-IARPA", "jimhcyang"])
+def test_approved_external_transports_keep_original_checks(page, fixture_site, kind, owner):
     pdf = "pdf" in kind
     raw = b"%PDF-1.7\noriginal\n" if pdf else encoded({"raw": "original graph source"})
     if kind == "invalid-pdf-header":
         raw = b"not an original PDF"
     wire = raw if pdf or kind == "non-gzip-graph" else gzip.compress(raw, mtime=0)
-    url = "https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + "a" * 40 + "/datasets/" + (
+    url = "https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + "a" * 40 + "/datasets/" + (
         "cib/source-pdfs/" + sha(wire) + ".pdf" if pdf else "iran/" + sha(wire) + ".json.gz")
     key = "/api/cib-pdf?doc_id=external&release=earlier" if pdf else "/graph-assets-v4/iran/external.json.gz"
-    entries = {**fixture_site["entries"], key: dict(external_url=url, sha256=sha(raw), wire_sha256=sha(wire),
+    entries = {**fixture_site["entries"], key: dict(external_url=url.replace("/HL-IARPA/", f"/{owner}/"), sha256=sha(raw), wire_sha256=sha(wire),
         encoding="identity" if pdf else "gzip", mime="application/pdf" if pdf else "application/json")}
     index_raw = encoded(dict(version="matryoshka-public-api-index/1", entries=entries))
     site = fixture_site["site"]

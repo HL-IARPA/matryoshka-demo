@@ -16,4 +16,4 @@ Validation passed:70 source/publication checks,12 independent selected-reading d
 
 The workbench exposes recorded decision-source chains. No extracted graph-guide endpoint is advertised or claimed; this remains a disclosed navigation limitation. Graph relevance and retrospective hierarchy do not establish facts. Source bodies, saved local verdicts and ranks remain unchanged. This is exposed, outcome-informed demo curation, not an accuracy estimate.
 
-The [Pages workflow](https://github.com/jimhcyang/matryoshka-demo/actions/workflows/pages.yml) must pass and the live manifest must match before deployment is called successful. Previous public commit `ffa1256e4fc1bd64cc857aefee8d06a9dee211c1` remains a rollback reference.
+The [Pages workflow](https://github.com/HL-IARPA/matryoshka-demo/actions/workflows/pages.yml) must pass and the live manifest must match before deployment is called successful. Previous public commit `ffa1256e4fc1bd64cc857aefee8d06a9dee211c1` remains a rollback reference.

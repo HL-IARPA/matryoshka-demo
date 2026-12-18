@@ -1,0 +1,28 @@
+{
+  "status": "SCOPED_PASS",
+  "candidate_manifest_sha256": "1ced0f46a27ae15a374089785ef8257932f38e9d13545b181aef99d0369c5423",
+  "changed_public_files": [
+    "site/cib-analyst.html",
+    "site/corpus-home.html",
+    "site/corpus-tour.html",
+    "site/graph-full-v6.html",
+    "site/index.html",
+    "site/publication.json",
+    "site/release-manifest.json",
+    "site/runtime/public-runtime.js",
+    "site/runtime/replay.html",
+    "site/source-inspection.js",
+    "site/swedish-study.html",
+    "site/workbench-study-entry.html",
+    "site/workbench-v6.html"
+  ],
+  "scope": "Repository transfer only. Independent review and local integrity checks verified the unchanged source and dataset pins. All eight entry pages use the updated runtime hash. Managed Chromium exercised all three graphs, CIB and Vietnam source walks, and sample downloads from the organization for each graph and both CIB PDF editions.",
+  "relocation": {
+    "from": "jimhcyang/matryoshka-demo",
+    "to": "HL-IARPA/matryoshka-demo",
+    "previous_manifest_sha256": "1842f3f6ba51fb10ad5839ccab908d9e57ee32f04eddafc24bf88f7319d1a90d",
+    "api_index_sha256": "91ee273dc7efda1bbc3d80445bb6781623573328d0ef3871a72de0984762141d",
+    "dataset_delivery_sha256": "dba13e59b79849d890ad82884b60c117013a3ec31953bb58200276c481385f08",
+    "verified_external_routes": 7594
+  }
+}

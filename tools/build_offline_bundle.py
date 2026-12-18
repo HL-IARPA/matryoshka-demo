@@ -190,7 +190,7 @@ def derive_index(original, pub, manifest):
         require(logical in records, 'unknown external route')
         row = records[logical]
         require('path' not in entry and entry['external_url'] ==
-                'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/' + commit + '/' + row['path'],
+                'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/' + commit + '/' + row['path'],
                 'external URL differs from exact committed dataset row')
         updates[logical] = row['path']
     for logical, row in records.items():

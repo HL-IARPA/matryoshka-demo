@@ -342,7 +342,7 @@ def _activate(package, resource_id, commit):
     before = read(stage / "previous-api-index.json")
     entries = deepcopy(before["entries"])
     for row in dataset["files"]:
-        entries[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + commit + "/" + row["path"],
+        entries[row["logical_key"]] = dict(external_url="https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + commit + "/" + row["path"],
             encoding="gzip", sha256=row["sha256decoded"], wire_sha256=row["wire_sha256"], mime="application/json")
     # Retain the byte-exact existing bootstraps for archived saved guides.
     for logical, entry in before["entries"].items():

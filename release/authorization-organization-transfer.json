@@ -1,0 +1,20 @@
+{
+  "version": "source-bound-release-authorization/1",
+  "authority": "Project owner's explicit instruction to publish the ownership-only update after checks pass. Limited to project links and delivery from the transferred repository, including runtime cache invalidation. No new data or inference is authorized.",
+  "scope": "diagnostic_demo_with_declared_limitations",
+  "candidate_manifest_sha256": "1ced0f46a27ae15a374089785ef8257932f38e9d13545b181aef99d0369c5423",
+  "source_report_sha256": "35a8e5bd03a1bb597bb6bf6bb50a059ef69013574c9d1ea17d88a177bf8d6fb8",
+  "backend_code_sha256": "a01767c13e7d46af79dd62f2337c21c82445a9377b3a04101ea9c4c0ed6d6c1f",
+  "qualified_data_qa_ref": {
+    "path": "qa-organization-transfer.json",
+    "sha256": "e118267c0e43e1618955827c49e36593e91aab90820278d74f51ee9890ca1de0"
+  },
+  "privacy_and_rights_ref": {
+    "path": "rights-organization-transfer.json",
+    "sha256": "cfc105e5a572dcb92f6df7d23cfaff827d9854f5c4b9b7eff77f27cfc4969c85"
+  },
+  "new_data_qa_accepted": true,
+  "privacy_review_accepted": true,
+  "licensing_review_accepted": true,
+  "publish_authorized": true
+}

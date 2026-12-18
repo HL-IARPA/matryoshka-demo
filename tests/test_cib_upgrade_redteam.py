@@ -192,7 +192,7 @@ def versioned_publication(site, datasets):
     index = read(site, "api/index.json")
     for record in manifest["files"]:
         index["entries"][record["logical_key"]] = dict(
-            external_url="https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + "1" * 40 + "/" + record["path"],
+            external_url="https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + "1" * 40 + "/" + record["path"],
             encoding="gzip", mime="application/json", sha256=record["sha256decoded"], wire_sha256=record["wire_sha256"])
     current = manifest["files"][0]
     for record, revision in ((current, None), (row, "study")):

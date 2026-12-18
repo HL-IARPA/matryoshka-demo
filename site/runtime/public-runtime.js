@@ -155,22 +155,28 @@
   }
   function entryURL(entry, key) {
     if (!own(entry, "external_url")) return assetURL(entry.path);
+    // Old catalog hashes cover the original owner. Validate the same immutable
+    // commit and path, but never make a request to the former namespace.
+    const legacy = "https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/";
+    const url = typeof entry.external_url !== "string" ? "" : entry.external_url.startsWith(legacy)
+      ? "https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + entry.external_url.slice(legacy.length)
+      : entry.external_url;
     if (key.split("?")[0] === "/api/cib-pdf") {
-      const match = typeof entry.external_url === "string" && /^https:\/\/raw\.githubusercontent\.com\/jimhcyang\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/cib\/source-pdfs\/([a-f0-9]{64})\.pdf$/.exec(entry.external_url);
-      if (!match || match[0] !== entry.external_url || entry.encoding !== "identity" || entry.mime !== "application/pdf" ||
+      const match = /^https:\/\/raw\.githubusercontent\.com\/HL-IARPA\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/cib\/source-pdfs\/([a-f0-9]{64})\.pdf$/.exec(url);
+      if (!match || match[0] !== url || entry.encoding !== "identity" || entry.mime !== "application/pdf" ||
           own(entry, "path") || own(entry, "corpus") && entry.corpus !== "cib" ||
           entry.sha256 !== match[1] || entry.wire_sha256 !== match[1])
         fail("INVALID_EXTERNAL_PDF", "External PDFs require the ordinary CIB catalog, approved immutable repository, identity MIME and both filename SHA pins");
-      return new URL(entry.external_url);
+      return new URL(url);
     }
-    const match = typeof entry.external_url === "string" && /^https:\/\/raw\.githubusercontent\.com\/jimhcyang\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/(cib|iran|vietnam)\/[a-f0-9]{64}\.json\.gz$/.exec(entry.external_url);
+    const match = /^https:\/\/raw\.githubusercontent\.com\/HL-IARPA\/matryoshka-demo\/[a-f0-9]{40}\/datasets\/(cib|iran|vietnam)\/[a-f0-9]{64}\.json\.gz$/.exec(url);
     const corpus = /^\/graph-assets-v4\/(cib|iran|vietnam)\//.exec(key);
-    if (!match || match[0] !== entry.external_url || !corpus || match[1] !== corpus[1] || entry.encoding !== "gzip" ||
+    if (!match || match[0] !== url || !corpus || match[1] !== corpus[1] || entry.encoding !== "gzip" ||
         entry.sha256?.length !== 64 || entry.wire_sha256?.length !== 64 ||
         !/^[a-f0-9]{64}$/.test(entry.sha256 || "") || !/^[a-f0-9]{64}$/.test(entry.wire_sha256 || "") ||
         !/^application\/json(?:; charset=utf-8)?$/i.test(entry.mime || "")) fail("INVALID_EXTERNAL_DATASET", "External data must be a dual-hash-pinned immutable graph gzip in the approved repository and corpus");
     if (own(entry, "path")) assetURL(entry.path);
-    return new URL(entry.external_url);
+    return new URL(url);
   }
   const hex = bytes => [...new Uint8Array(bytes)].map(n => n.toString(16).padStart(2, "0")).join("");
   const hash = async bytes => hex(await crypto.subtle.digest("SHA-256", bytes));

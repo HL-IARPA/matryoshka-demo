@@ -48,7 +48,7 @@ scanned/hashed as an ancillary notice, never a graph data URL. Dataset budgets
 are <3,000,000,000 stored bytes and <95,000,000 per file, separately from Pages.
 For final publication, graph_data_manifest={path:'datasets/manifest.json',sha256,
 commit:<40 lowercase hex>} binds every external_url. Only exact commit-pinned
-https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/<commit>/datasets/
+https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/<commit>/datasets/
 (cib|iran|vietnam)/<wire_sha256>.json.gz URLs are accepted. External entries use
 encoding='gzip', mime='application/json', decoded sha256, wire_sha256, and no path.
 The full checkout is verified offline; remote availability is not inferred.
@@ -76,10 +76,6 @@ import time
 import types
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'release-tools'))
-from source_pdfs import pdf_dataset, validate_pdf_delivery
-
-
 MAX_TOTAL_BYTES = 900_000_000
 MAX_DATASET_BYTES = 3_000_000_000
 MAX_FILE_BYTES = 95_000_000
@@ -94,7 +90,7 @@ DATASET_RELEASE_VERSION = 'public-graph-datasets/2'
 DATASET_PROOF_VERSION = 'public-graph-dataset-privacy-pass/1'
 DATASET_PATH = re.compile(r'datasets/(cib|iran|vietnam)/([a-f0-9]{64})\.json\.gz\Z')
 DATASET_LOGICAL = re.compile(r'/graph-assets-v4/(cib|iran|vietnam)/[A-Za-z0-9_.-]+\.json(?:\.gz)?\Z')
-DATASET_EXTERNAL = re.compile(r'https://raw\.githubusercontent\.com/jimhcyang/matryoshka-demo/'
+DATASET_EXTERNAL = re.compile(r'https://raw\.githubusercontent\.com/HL-IARPA/matryoshka-demo/'
     r'([a-f0-9]{40})/(datasets/(cib|iran|vietnam)/[a-f0-9]{64}\.json\.gz)\Z')
 SUFFIXES = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg',
             '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2', '.ttf', '.otf',
@@ -794,10 +790,13 @@ def reuse_dataset_proof(checker, proof_ref):
 
 
 def pack_module():
-    """Load exact sibling source bytes, not an experiments import or stale pyc."""
-    path = Path(__file__).resolve().with_name('pack_graphs.py')
+    return checker_module(Path(__file__).resolve().with_name('pack_graphs.py'))
+
+
+def checker_module(path):
+    """Load only the requested local checker, never an ambient import or stale pyc."""
     raw = read_file(path, MAX_FILE_BYTES)
-    name = '_publication_graph_reader_' + sha(raw)
+    name = '_publication_' + path.stem + '_' + sha(raw)
     if name not in sys.modules:
         module = types.ModuleType(name)
         module.__file__ = str(path)
@@ -1017,8 +1016,12 @@ def validate_publication(site, *, known_case_ids=None, max_total_bytes=MAX_TOTAL
                 'DAG transport is forbidden for full KG and fast condition/flow requests')
         if 'external_url' in entry:
             if endpoint == 'api/cib-pdf':
+                # Standalone graph-only bundles do not ship the PDF checker.
+                if not has_external_pdf:
+                    checker = Path(__file__).resolve().parents[1] / 'release-tools/source_pdfs.py'
+                    pdf_guard = checker_module(checker)
                 try:
-                    pdf_dataset('/' + logical, entry)
+                    pdf_guard.pdf_dataset('/' + logical, entry)
                 except (AssertionError, KeyError, TypeError, ValueError):
                     require(False, 'unapproved external CIB PDF contract')
                 has_external_pdf = True
@@ -1035,8 +1038,8 @@ def validate_publication(site, *, known_case_ids=None, max_total_bytes=MAX_TOTAL
                 'explicit published source_pdf_delivery_ref required')
         require(ref.get('sha256') == inventory[ref['path']].get('sha256'), 'PDF catalog pin differs')
         try:
-            source_pdfs = validate_pdf_delivery(root, (dataset_root or root.parent / 'datasets').parent,
-                                                index['entries'], ref)
+            source_pdfs = pdf_guard.validate_pdf_delivery(
+                root, (dataset_root or root.parent / 'datasets').parent, index['entries'], ref)
         except (AssertionError, KeyError, TypeError, ValueError, OSError):
             require(False, 'source PDF delivery validation failed')
     graph_data = pub.get('graph_data_manifest')
@@ -1114,7 +1117,7 @@ def validate_publication(site, *, known_case_ids=None, max_total_bytes=MAX_TOTAL
         if 'external_url' in row:
             if key.split('?')[0] == 'api/cib-pdf':
                 require(source_pdfs is not None, 'verified source PDF delivery missing')
-                pdf_dataset('/' + key, row)
+                pdf_guard.pdf_dataset('/' + key, row)
                 identity = {}
             else:
                 require(datasets is not None, 'external graph datasets missing')

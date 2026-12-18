@@ -10,7 +10,7 @@ from runtime_browser_test import browser, encoded, fetch_json, sha, site
 
 
 COMMIT = "a" * 40
-PREFIX = "https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/" + COMMIT + "/datasets/"
+PREFIX = "https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/" + COMMIT + "/datasets/"
 
 
 def install_external(site, corpus="cib"):
@@ -57,8 +57,10 @@ def open_external(browser, site, data, *, body=None, redirect=None):
 
 
 @pytest.mark.parametrize("corpus", ["cib", "iran", "vietnam"])
-def test_external_immutable_graph_gzip_hashes_cors_and_source_unchanged(browser, site, corpus):
+@pytest.mark.parametrize("owner", ["HL-IARPA", "jimhcyang"])
+def test_external_immutable_graph_gzip_hashes_cors_and_source_unchanged(browser, site, corpus, owner):
     data = install_external(site, corpus)
+    data["entry"]["external_url"] = data["url"].replace("/HL-IARPA/", f"/{owner}/")
     context, page, seen = open_external(browser, site, data)
     try:
         page.wait_for_function("window.earlyShimWorked===true")
@@ -85,7 +87,8 @@ def test_external_immutable_graph_gzip_hashes_cors_and_source_unchanged(browser,
     lambda url: url.replace("raw.githubusercontent.com", "example.org"),
     lambda url: url.replace("raw.githubusercontent.com", "raw.githubusercontent.com.example.org"),
     lambda url: url.replace("https://", "http://"),
-    lambda url: url.replace("/jimhcyang/", "/someone-else/"),
+    lambda url: url.replace("/HL-IARPA/", "/someone-else/"),
+    lambda url: url.replace("/HL-IARPA/", "/jimhcyang-copy/"),
     lambda url: url.replace("/matryoshka-demo/", "/another-repo/"),
     lambda url: url.replace(COMMIT, "main"),
     lambda url: url.replace(COMMIT, "a" * 39),
@@ -101,7 +104,7 @@ def test_external_immutable_graph_gzip_hashes_cors_and_source_unchanged(browser,
     lambda url: url.replace("/datasets/", "/%64atasets/"),
     lambda url: url.replace(".json.gz", ".json"),
     lambda url: url.replace(".json.gz", ".json.gz/extra"),
-], ids=["host", "host-suffix", "http", "owner", "repo", "branch", "short-commit", "directory",
+], ids=["host", "host-suffix", "http", "owner", "lookalike", "repo", "branch", "short-commit", "directory",
         "corpus", "cross-corpus", "query", "fragment", "newline", "auth", "port", "traversal", "encoding", "extension", "tail"])
 def test_external_rejects_nonliteral_unapproved_url_before_any_request(browser, site, mutate):
     data = install_external(site)

@@ -957,7 +957,7 @@ def external(site, datasets):
     write(site, pub)
     index = read(site, 'api/index.json')
     index['entries'][row['logical_key']] = dict(external_url=
-        'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/'+commit+'/'+row['path'],
+        'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/'+commit+'/'+row['path'],
         wire_sha256=row['wire_sha256'], sha256=row['sha256decoded'], encoding='gzip', mime='application/json')
     write(site, index, 'api/index.json')
     reseal(site, routes=False)
@@ -978,16 +978,16 @@ def test_external_graph_is_fully_verified_offline_with_default_dataset_root(exte
 
 
 @pytest.mark.parametrize('url', [
-    'http://raw.githubusercontent.com/jimhcyang/matryoshka-demo/{commit}/{path}',
+    'http://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/{commit}/{path}',
     'https://raw.githubusercontent.com/other/matryoshka-demo/{commit}/{path}',
-    'https://raw.githubusercontent.com/jimhcyang/other/{commit}/{path}',
-    'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/main/{path}',
-    'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/{commit}/{path}?download=1',
-    'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/{commit}/{path}#fragment',
-    'https://FAKE:FAKE@raw.githubusercontent.com/jimhcyang/matryoshka-demo/{commit}/{path}',
-    'https://raw.githubusercontent.com:443/jimhcyang/matryoshka-demo/{commit}/{path}',
-    'https://raw.githubusercontent.com.evil.example/jimhcyang/matryoshka-demo/{commit}/{path}',
-    'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/{commit}/datasets/../{path}',
+    'https://raw.githubusercontent.com/HL-IARPA/other/{commit}/{path}',
+    'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/main/{path}',
+    'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/{commit}/{path}?download=1',
+    'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/{commit}/{path}#fragment',
+    'https://FAKE:FAKE@raw.githubusercontent.com/HL-IARPA/matryoshka-demo/{commit}/{path}',
+    'https://raw.githubusercontent.com:443/HL-IARPA/matryoshka-demo/{commit}/{path}',
+    'https://raw.githubusercontent.com.evil.example/HL-IARPA/matryoshka-demo/{commit}/{path}',
+    'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/{commit}/datasets/../{path}',
 ])
 def test_external_dataset_url_is_exact_not_a_general_allowlist(external, url):
     site, datasets, key = external
@@ -1027,7 +1027,7 @@ def test_external_readme_never_becomes_a_dataset_url(external):
     site, datasets, key = external
     (datasets / 'README.md').write_text('Previously public source notice; no declassification claim.')
     index = read(site, 'api/index.json')
-    index['entries'][key]['external_url'] = 'https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/'+'1'*40+'/datasets/README.md'
+    index['entries'][key]['external_url'] = 'https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/'+'1'*40+'/datasets/README.md'
     write(site, index, 'api/index.json')
     reseal(site, routes=False)
     with pytest.raises(guard.PublicationError):

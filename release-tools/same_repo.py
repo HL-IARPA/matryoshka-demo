@@ -5,9 +5,9 @@ import json
 from pathlib import Path
 import re
 import shutil
-from source_pdfs import pdf_dataset, pdf_bytes, validate_pdf_delivery
+from source_pdfs import REPOSITORY, RAW_PREFIX, current_location, pdf_dataset, pdf_bytes, validate_pdf_delivery
 
-PATTERN = re.compile(r'https://raw\.githubusercontent\.com/jimhcyang/matryoshka-demo/([a-f0-9]{40})/datasets/(cib|iran|vietnam)/([a-f0-9]{64})\.json\.gz')
+PATTERN = re.compile(re.escape(RAW_PREFIX) + r'([a-f0-9]{40})/datasets/(cib|iran|vietnam)/([a-f0-9]{64})\.json\.gz')
 
 
 def sha(raw):
@@ -17,7 +17,7 @@ def sha(raw):
 def dataset(key, entry):
     if key.split('?')[0] == '/api/cib-pdf':
         return pdf_dataset(key, entry)
-    match = PATTERN.fullmatch(entry.get('external_url', ''))
+    match = PATTERN.fullmatch(current_location(entry.get('external_url', '')))
     assert match and key.startswith('/graph-assets-v4/' + match[2] + '/')
     assert entry['encoding'] == 'gzip' and entry['mime'] == 'application/json'
     assert match[3] == entry['wire_sha256'] and re.fullmatch('[a-f0-9]{64}', entry['sha256'])
@@ -44,7 +44,7 @@ def manifest(package, entries, map_index_sha256, guard=lambda: None):
         assert sha(raw) == row['sha256decoded']
         files[row['path']] = dict(row, bytes=len(wire), decoded_bytes=len(raw))
     return dict(version='same-repository-dataset-delivery/1', original_map_index_sha256=map_index_sha256,
-        repository='https://github.com/jimhcyang/matryoshka-demo', files=list(files.values()), routes=routes,
+        repository=REPOSITORY, files=list(files.values()), routes=routes,
         pages_fully_offline=False, installed_repository_self_contained=True,
         localhost_mirror='/datasets/{corpus}/{wire_sha256}.json.gz', native_or_graph_content_modified=False,
         source_pdf_mirror='/datasets/cib/source-pdfs/{wire_sha256}.pdf', source_pdf_inspection_only=True)

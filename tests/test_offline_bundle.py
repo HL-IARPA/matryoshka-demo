@@ -110,7 +110,7 @@ def project(tmp_path):
             entry = dict(encoding='gzip', mime='application/json', sha256=row['sha256decoded'],
                          wire_sha256=row['wire_sha256'])
             if kind == 'nodes':
-                entry['external_url'] = ('https://raw.githubusercontent.com/jimhcyang/matryoshka-demo/'
+                entry['external_url'] = ('https://raw.githubusercontent.com/HL-IARPA/matryoshka-demo/'
                                          + 'd' * 40 + '/' + path)
             else:
                 entry['path'] = 'data/bootstrap/' + row['wire_sha256'] + '.json.gz'
